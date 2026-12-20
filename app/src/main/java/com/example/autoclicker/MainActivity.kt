@@ -1,6 +1,7 @@
 package com.example.autoclicker
 
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
@@ -9,6 +10,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -70,6 +72,22 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(open)
 
-        setContentView(root)
+        val maker = TextView(this)
+        maker.text = "Maker: Mamun"
+        maker.textSize = 18f
+        maker.setTypeface(null, Typeface.BOLD)
+        maker.setPadding(0, (28 * d).toInt(), 0, 0)
+        root.addView(maker)
+
+        val about = TextView(this)
+        about.text = "Ver. 1\nDate: 21 December 2026\nMJ Software"
+        about.textSize = 15f
+        about.setTypeface(null, Typeface.BOLD)
+        about.setPadding(0, (8 * d).toInt(), 0, 0)
+        root.addView(about)
+
+        val scroll = ScrollView(this)
+        scroll.addView(root)
+        setContentView(scroll)
     }
 }
